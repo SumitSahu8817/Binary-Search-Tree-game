@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', 'Courier New', monospace;
+
+  /* Theme variables - Default Dark Mode (Cyberpunk vibe) */
+  --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #111827 50%, #070a13 100%);
+  --bg-color: #0b0f19;
+  --card-bg: rgba(17, 24, 39, 0.7);
+  --card-border: rgba(139, 92, 246, 0.15);
+  --card-border-hover: rgba(139, 92, 246, 0.35);
+  
+  --primary: #8b5cf6; /* Purple */
+  --primary-glow: rgba(139, 92, 246, 0.4);
+  --primary-hover: #a78bfa;
+  
+  --secondary: #14b8a6; /* Teal */
+  --secondary-glow: rgba(20, 184, 166, 0.4);
+  
+  --accent: #f43f5e; /* Rose */
+  --accent-glow: rgba(244, 63, 94, 0.4);
+
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  
+  --node-bg: #1f2937;
+  --node-border: #4b5563;
+  --node-text: #f3f4f6;
+  
+  --node-active: #a78bfa;
+  --node-success: #10b981;
+  --node-error: #ef4444;
+  --node-highlight: #f59e0b;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 10px 30px rgba(139, 92, 246, 0.15);
+  
+  --glass-bg: rgba(15, 23, 42, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.05);
+}
+
+:root[data-theme='light'] {
+  --bg-gradient: linear-gradient(135deg, #f3f4f6 0%, #f9fafb 50%, #e5e7eb 100%);
+  --bg-color: #f3f4f6;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(139, 92, 246, 0.2);
+  --card-border-hover: rgba(139, 92, 246, 0.4);
+  
+  --primary: #7c3aed;
+  --primary-glow: rgba(124, 58, 237, 0.25);
+  --primary-hover: #6d28d9;
+  
+  --secondary: #0d9488;
+  --secondary-glow: rgba(13, 148, 136, 0.25);
+  
+  --accent: #e11d48;
+  --accent-glow: rgba(225, 29, 72, 0.25);
+
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  
+  --node-bg: #ffffff;
+  --node-border: #d1d5db;
+  --node-text: #1f2937;
+  
+  --node-active: #8b5cf6;
+  --node-success: #10b981;
+  --node-error: #ef4444;
+  --node-highlight: #f59e0b;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 30px rgba(124, 58, 237, 0.08);
+  
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(0, 0, 0, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-gradient);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-glow);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: var(--card-border-hover);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 8px var(--primary-glow);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px var(--primary);
+  }
+}
+
+@keyframes node-appear {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes line-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.animate-node-appear {
+  animation: node-appear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-line-draw {
+  stroke-dasharray: 100;
+  animation: line-draw 0.5s ease-out forwards;
+}
